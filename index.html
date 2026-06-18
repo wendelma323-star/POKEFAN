@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéFan · 10 Fases Épicas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(145deg, #0b1a2e 0%, #1b2f44 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .glass-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 64px 64px 40px 40px;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 215, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed rgba(255, 215, 0, 0.3);
+            padding-bottom: 1.5rem;
+        }
+        .logo-area { display: flex; align-items: center; gap: 1rem; }
+        .pokeball-icon {
+            width: 60px; height: 60px;
+            background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
+            border-radius: 50%;
+            border: 4px solid #222;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 0 4px #ffcc00, 0 10px 20px rgba(0,0,0,0.4);
+            transition: transform 0.2s;
+        }
+        .pokeball-icon:hover { transform: rotate(20deg) scale(1.05); }
+        .pokeball-icon .inner {
+            width: 26px; height: 26px;
+            background: #d32f2f;
+            border-radius: 50%;
+            border: 4px solid #222;
+            position: relative;
+            box-shadow: inset 0 -6px 0 #b71c1c;
+        }
+        .pokeball-icon .inner::after {
+            content: '';
+            position: absolute;
+            width: 12px; height: 12px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid #222;
+        }
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #ffde00, #f8b500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+        .title span { color: #ff6b6b; background: none; -webkit-background-clip: unset; background-clip: unset; }
+        .slogan {
+            font-weight: 700;
+            color: #b0d4f0;
+            background: rgba(0, 20, 40, 0.5);
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            border: 1px solid #ffd966;
+            backdrop-filter: blur(4px);
+            font-size: 1.2rem;
+        }
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: rgba(0,0,0,0.2);
+            padding: 0.4rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #ffd966;
+            margin-bottom: 1rem;
+        }
+        .user-area input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #ffd966;
+            color: #fff;
+            padding: 0.4rem 0.6rem;
+            font-weight: 600;
+            outline: none;
+            width: 140px;
+        }
+        .user-area input::placeholder { color: #aac0d0; }
+        .user-area button {
+            background: #f5c542;
+            border: none;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #1d2f44;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .user-area button:hover { background: #ffd966; }
+        .user-name-display { color: #ffde7a; font-weight: 700; }
+
+        .fase-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .fase-menu-item {
+            background: rgba(30, 50, 70, 0.6);
+            backdrop-filter: blur(6px);
+            border-radius: 30px;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .fase-menu-item:hover:not(.locked) {
+            transform: translateY(-5px);
+            border-color: #ffd966;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+        .fase-menu-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            border-color: #555;
+        }
+        .fase-menu-item .fase-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: #ffde7a;
+        }
+        .fase-menu-item .fase-title {
+            color: #b8d6ff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0.3rem 0;
+        }
+        .fase-menu-item .fase-status {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-top: 0.3rem;
+        }
+        .fase-status.completed { background: #2e7d32; color: #a5d6a7; }
+        .fase-status.current { background: #f5c542; color: #1d2f44; }
+        .fase-status.locked { background: #555; color: #999; }
+
+        .game-area {
+            background: rgba(0, 15, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            border: 2px solid #f7c35c;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+        }
+        .game-area.hidden { display: none; }
+        .game-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            width: 100%;
+        }
+        .game-header h3 {
+            font-family: 'Fredoka One', cursive;
+            color: #ffde7a;
+            font-size: 1.8rem;
+        }
+        .game-stats {
+            display: flex;
+            gap: 1.8rem;
+            background: rgba(0,0,0,0.3);
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            color: #b8d6ff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-wrap: wrap;
+        }
+        .game-stats span { color: #ffd966; }
+        .game-prompt {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.8rem 0 0.3rem;
+        }
+        .game-prompt .sprite-box {
+            background: rgba(0,0,0,0.4);
+            border-radius: 100px;
+            padding: 0.3rem 1.8rem;
+            border: 2px dashed #ffd966;
+        }
+        .game-prompt .sprite-box img {
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0 0 12px rgba(255,215,0,0.3));
+        }
+        .game-prompt p {
+            color: #e3eeff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        .game-question {
+            color: #fff5d6;
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.3);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            max-width: 700px;
+            text-align: center;
+            margin: 0.3rem auto;
+        }
+        .game-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+        .game-options button {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid #ffd966;
+            color: #fff;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Nunito', sans-serif;
+        }
+        .game-options button:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+        .game-options button.correct { background: #2e7d32; border-color: #66bb6a; }
+        .game-options button.wrong { background: #7d2e2e; border-color: #ef5350; }
+        .game-options button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .game-input-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0.3rem 0;
+        }
+        .game-input-group input {
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            border: 2px solid #f7c35c;
+            background: #0b1f30;
+            color: #f0f9ff;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 220px;
+            outline: none;
+        }
+        .game-input-group input:focus {
+            border-color: #ffde00;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        .game-input-group button {
+            background: #f5c542;
+            border: none;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: #1d2f44;
+            box-shadow: 0 0 0 2px #1d2f44, 0 6px 0 #a57c1a;
+            transition: 0.08s linear;
+            cursor: pointer;
+            border: 1px solid #ffea9a;
+        }
+        .game-input-group button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 2px #1d2f44, 0 2px 0 #a57c1a;
+        }
+        .game-input-group button:hover { background: #ffd966; }
+        .game-input-group button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .game-feedback {
+            margin: 0.5rem 0 0.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            min-height: 2rem;
+            color: #f0e6b0;
+            text-align: center;
+        }
+        .game-feedback .correct { color: #7dff7d; }
+        .game-feedback .wrong { color: #ff8a8a; }
+        .game-feedback .timeout { color: #ffa726; }
+        .btn-close-game {
+            background: rgba(255, 80, 80, 0.2);
+            border: 1px solid #ff6b6b;
+            color: #ffbaba;
+            padding: 0.2rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.3rem;
+            font-size: 0.9rem;
+        }
+        .btn-close-game:hover { background: rgba(255, 80, 80, 0.4); color: #fff; }
+
+        .btn-next-fase {
+            background: linear-gradient(135deg, #4a7a9c, #2a5a7a);
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 0 0 3px #1d2f44, 0 8px 0 #1f4968;
+            transition: 0.1s linear;
+            cursor: pointer;
+            border: 1px solid #64b5f6;
+            margin-top: 0.5rem;
+        }
+        .btn-next-fase:hover { background: linear-gradient(135deg, #5a8aac, #3a6a8a); }
+        .btn-next-fase:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 3px #1d2f44, 0 2px 0 #1f4968;
+        }
+        .btn-next-fase.hidden { display: none; }
+
+        .btn-musica {
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 0 0 3px #1d2f44, 0 8px 0 #6a1b6a;
+            transition: 0.1s linear;
+            cursor: pointer;
+            border: 1px solid #f48fb1;
+            margin-top: 0.5rem;
+            animation: pulse-musica 1.5s infinite;
+        }
+        .btn-musica:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #f06292, #ab47bc);
+        }
+        .btn-musica:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 3px #1d2f44, 0 2px 0 #6a1b6a;
+        }
+        .btn-musica.hidden { display: none; }
+
+        @keyframes pulse-musica {
+            0%, 100% { box-shadow: 0 0 0 3px #1d2f44, 0 8px 0 #6a1b6a, 0 0 20px rgba(233, 30, 99, 0.3); }
+            50% { box-shadow: 0 0 0 3px #1d2f44, 0 8px 0 #6a1b6a, 0 0 40px rgba(233, 30, 99, 0.6); }
+        }
+
+        .trainer-call {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #142b44, #1f3e5a);
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            margin-top: 1.5rem;
+            border: 1px solid #f7c35c;
+        }
+        .trainer-call p {
+            color: #f0f9ff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .trainer-call p::before { content: '🏆'; font-size: 1.8rem; }
+        .btn-poke {
+            background: #f5c542;
+            border: none;
+            padding: 0.7rem 2.5rem;
+            border-radius: 60px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: #1d2f44;
+            box-shadow: 0 0 0 3px #1d2f44, 0 8px 0 #a57c1a;
+            transition: 0.1s linear;
+            cursor: pointer;
+            border: 1px solid #ffea9a;
+        }
+        .btn-poke:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 3px #1d2f44, 0 2px 0 #a57c1a;
+        }
+        .btn-poke:hover { background: #ffd966; }
+
+        .dica-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd966;
+            border-radius: 30px;
+            padding: 0.6rem 1.5rem;
+            margin: 0.5rem auto;
+            max-width: 700px;
+            text-align: center;
+            color: #ffde7a;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .dica-box span { color: #b8d6ff; }
+
+        .timer-bar {
+            width: 100%;
+            max-width: 400px;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin: 0.5rem auto;
+            overflow: hidden;
+        }
+        .timer-bar .timer-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #ffeb3b, #f44336);
+            border-radius: 10px;
+            transition: width 0.3s linear;
+            width: 100%;
+        }
+        .timer-bar .timer-fill.warning { background: #ffeb3b; }
+        .timer-bar .timer-fill.danger { background: #f44336; }
+
+        .admin-area {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 40px;
+            padding: 1.5rem 2rem;
+            margin-top: 1.5rem;
+            border: 2px solid #f7c35c;
+        }
+        .admin-area.hidden { display: none; }
+        .admin-area h3 {
+            font-family: 'Fredoka One', cursive;
+            color: #ffb347;
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .admin-stat-card {
+            background: rgba(255, 215, 0, 0.08);
+            padding: 0.8rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #ffd966;
+            text-align: center;
+        }
+        .admin-stat-card .label { color: #b8d6ff; font-weight: 600; }
+        .admin-stat-card .value {
+            color: #ffde7a;
+            font-size: 1.8rem;
+            font-family: 'Fredoka One', cursive;
+        }
+        .admin-login {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .admin-login input {
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            border: 2px solid #f7c35c;
+            background: #0b1f30;
+            color: #fff;
+            font-weight: 600;
+            outline: none;
+            width: 200px;
+        }
+        .admin-login button {
+            background: #f5c542;
+            border: none;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #1d2f44;
+            cursor: pointer;
+        }
+        .admin-login button:hover { background: #ffd966; }
+        .admin-logout {
+            background: rgba(255, 80, 80, 0.2);
+            border: 1px solid #ff6b6b;
+            color: #ffbaba;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .admin-logout:hover { background: rgba(255, 80, 80, 0.4); }
+        .footer {
+            margin-top: 2rem;
+            color: #88a9c9;
+            font-weight: 600;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            padding-top: 1.2rem;
+            font-size: 0.9rem;
+        }
+        .rewards-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+        .reward-badge {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid #ffd966;
+            border-radius: 60px;
+            padding: 0.2rem 1.2rem;
+            font-weight: 700;
+            color: #ffde7a;
+            font-size: 0.9rem;
+        }
+        .progress-indicator {
+            display: flex;
+            gap: 0.3rem;
+            justify-content: center;
+            margin: 0.5rem 0;
+            flex-wrap: wrap;
+        }
+        .progress-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+        }
+        .progress-dot.done {
+            background: #4caf50;
+            border-color: #66bb6a;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+        .progress-dot.active {
+            background: #ffd966;
+            border-color: #ffde00;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            animation: pulse 0.8s infinite;
+        }
+        .progress-dot.skipped {
+            background: #ff6b6b;
+            border-color: #ef5350;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        @media (max-width: 700px) {
+            .glass-container { padding: 1rem; border-radius: 40px; }
+            .title { font-size: 2rem; }
+            .slogan { font-size: 0.9rem; padding: 0.3rem 1rem; }
+            .game-header h3 { font-size: 1.4rem; }
+            .game-stats { font-size: 0.9rem; gap: 1rem; padding: 0.2rem 1rem; }
+            .fase-menu { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+<div class="glass-container">
+    <header class="header">
+        <div class="logo-area">
+            <div class="pokeball-icon"><div class="inner"></div></div>
+            <h1 class="title">Poké<span>Fan</span></h1>
+        </div>
+        <div class="slogan">⚡ 10 Fases Épicas!</div>
+    </header>
+
+    <div class="user-area">
+        <span style="color:#b8d6ff;">👤 Treinador:</span>
+        <input type="text" id="userNameInput" placeholder="Seu nome..." maxlength="20">
+        <button id="userLoginBtn">Entrar</button>
+        <span id="userDisplay" class="user-name-display"></span>
+    </div>
+
+    <div id="faseMenu" class="fase-menu"></div>
+
+    <div id="gameArea" class="game-area hidden">
+        <div class="game-header">
+            <h3 id="gameTitle">⚡ Fase <span id="faseAtual">1</span>/10</h3>
+            <div class="game-stats">
+                <span>✅ Acertos: <span id="scoreDisplay">0</span></span>
+                <span>❌ Erros: <span id="missDisplay">0</span></span>
+                <span>⏱️ <span id="timerDisplay">15</span>s</span>
+                <span>🎯 <span id="progressDisplay">0</span>/<span id="totalItemsDisplay">0</span></span>
+            </div>
+        </div>
+        <div id="faseContent">
+            <div class="game-prompt">
+                <div class="sprite-box"><img id="gameSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="?"></div>
+                <p id="faseTitle">Carregando...</p>
+            </div>
+            <div id="dicaBox" class="dica-box">💡 <span id="dicaTexto">Clique em "Responder" para enviar sua resposta</span></div>
+            <div id="questionContainer" class="game-question">🔲 Qual Pokémon é esse?</div>
+            <div id="optionsContainer" class="game-options"></div>
+            <div class="game-input-group">
+                <input type="text" id="guessInput" placeholder="Digite sua resposta..." autocomplete="off">
+                <button id="guessBtn">Responder</button>
+            </div>
+            <div class="timer-bar"><div id="timerFill" class="timer-fill"></div></div>
+            <div id="feedback" class="game-feedback">✨ Boa sorte, treinador!</div>
+            <div id="rewardsContainer" class="rewards-area"></div>
+            <div id="progressContainer" class="progress-indicator"></div>
+            <button id="btnNextFase" class="btn-next-fase hidden">➜ Próxima Fase</button>
+            <button id="btnMusica" class="btn-musica hidden">🎵 Ouvir Música do Pokémon</button>
+            <button id="closeGameBtn" class="btn-close-game">✕ Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <div class="trainer-call">
+        <p><span>Junte-se a nós, treinador!</span> <span style="font-weight:400; font-size:1rem; color:#aac9f0;">10 fases de conhecimento</span></p>
+        <button id="startGameBtn" class="btn-poke">⚡ Iniciar Jornada</button>
+    </div>
+
+    <div id="adminArea" class="admin-area hidden">
+        <h3>🔐 Painel do Administrador</h3>
+        <div class="admin-login">
+            <input type="password" id="adminPassInput" placeholder="Senha admin">
+            <button id="adminLoginBtn">Acessar</button>
+            <button id="adminLogoutBtn" class="admin-logout">Sair</button>
+            <span id="adminStatus" style="color:#ffb347; font-weight:700;"></span>
+        </div>
+        <div id="adminContent" class="hidden">
+            <div class="admin-stats">
+                <div class="admin-stat-card"><div class="label">👤 Usuário</div><div class="value" id="adminUser">-</div></div>
+                <div class="admin-stat-card"><div class="label">✅ Acertos</div><div class="value" id="adminScore">0</div></div>
+                <div class="admin-stat-card"><div class="label">❌ Erros</div><div class="value" id="adminMiss">0</div></div>
+                <div class="admin-stat-card"><div class="label">📊 Progresso</div><div class="value" id="adminProgress">0%</div></div>
+            </div>
+            <p style="color:#b8d6ff; margin-top:0.5rem;">📋 Recompensas: <span id="adminRewards" style="color:#ffde7a;">-</span></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 · PokéFan — 10 Fases Épicas! <br><span style="font-size:0.8rem; opacity:0.7;">Admin: 40028922</span></p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ===== DEFINIÇÃO DAS 10 FASES =====
+        const fases = [
+            {
+                id: 0,
+                title: 'Fase 1 – Silhuetas',
+                type: 'shadow',
+                question: '🔲 Identifique o Pokémon pela silhueta:',
+                dica: '💡 Observe a silhueta escura e digite o nome do Pokémon que aparece.',
+                pokemon: ['Pikachu', 'Charizard', 'Mewtwo', 'Eevee', 'Gengar'],
+                reward: 'Pokébola x5',
+                unlocked: true
+            },
+            {
+                id: 1,
+                title: 'Fase 2 – Tipo Correto',
+                type: 'typing',
+                question: 'Qual o tipo principal de cada Pokémon?',
+                dica: '💡 Pense no tipo do Pokémon que aparece na tela e digite o nome do tipo.',
+                items: [
+                    { name: 'Pikachu', type: 'Elétrico' },
+                    { name: 'Charizard', type: 'Fogo' },
+                    { name: 'Bulbasaur', type: 'Planta' },
+                    { name: 'Squirtle', type: 'Água' }
+                ],
+                reward: 'Pokébola x3',
+                unlocked: false
+            },
+            {
+                id: 2,
+                title: 'Fase 3 – Evolução Perdida',
+                type: 'evolution',
+                question: 'Complete a linha evolutiva:',
+                dica: '💡 Descubra qual Pokémon evolui entre os dois mostrados e digite o nome dele.',
+                items: [
+                    { from: 'Squirtle', to: 'Blastoise', mid: 'Wartortle' },
+                    { from: 'Caterpie', to: 'Butterfree', mid: 'Metapod' }
+                ],
+                reward: 'Poção x2',
+                unlocked: false
+            },
+            {
+                id: 3,
+                title: 'Fase 4 – Verdadeiro ou Falso',
+                type: 'truefalse',
+                question: 'Responda Verdadeiro ou Falso:',
+                dica: '💡 Leia a afirmação e clique em "Verdadeiro" se estiver correta, ou "Falso" se estiver errada.',
+                items: [
+                    { statement: 'Pikachu é do tipo Elétrico.', answer: true },
+                    { statement: 'Charizard é do tipo Dragão.', answer: false },
+                    { statement: 'Bulbasaur é do tipo Planta/Venenoso.', answer: true }
+                ],
+                reward: 'Poção x2',
+                unlocked: false
+            },
+            {
+                id: 4,
+                title: 'Fase 5 – Pokédex Rápida',
+                type: 'pokedex',
+                question: 'Leia a descrição e descubra o Pokémon:',
+                dica: '💡 Leia a descrição da Pokédex e digite o nome do Pokémon correspondente.',
+                items: [
+                    { desc: 'Pokémon nº 25, conhecido como o rato elétrico.', answer: 'Pikachu' },
+                    { desc: 'Pokémon nº 6, um dragão que cospe fogo.', answer: 'Charizard' },
+                    { desc: 'Pokémon nº 1, um sapo com uma planta nas costas.', answer: 'Bulbasaur' }
+                ],
+                reward: 'Poção x3',
+                unlocked: false
+            },
+            {
+                id: 5,
+                title: 'Fase 6 – Encontre o Intruso',
+                type: 'intruder',
+                question: 'Qual Pokémon NÃO é do tipo Fogo?',
+                dica: '💡 Três Pokémon são do tipo Fogo. Descubra qual deles NÃO pertence a esse tipo.',
+                options: ['Charmander', 'Vulpix', 'Pikachu', 'Growlithe'],
+                correct: 2,
+                reward: 'Insígnia x1',
+                unlocked: false
+            },
+            {
+                id: 6,
+                title: 'Fase 7 – Ataque ou Pokémon?',
+                type: 'attack',
+                question: 'O nome mostrado é um Pokémon ou um golpe?',
+                dica: '💡 Descubra se o nome pertence a um Pokémon ou a um ataque do jogo.',
+                items: [
+                    { name: 'Thunderbolt', isAttack: true },
+                    { name: 'Pikachu', isAttack: false },
+                    { name: 'Solar Beam', isAttack: true },
+                    { name: 'Charizard', isAttack: false }
+                ],
+                reward: 'Insígnia x1',
+                unlocked: false
+            },
+            {
+                id: 7,
+                title: 'Fase 8 – Quiz dos Iniciais',
+                type: 'quiz',
+                question: 'Qual é o Pokémon inicial de fogo da região de Kanto?',
+                dica: '💡 Lembre-se dos três Pokémon iniciais da primeira geração: um de água, um de planta e um de fogo.',
+                options: ['Charmander', 'Cyndaquil', 'Torchic', 'Tepig'],
+                correct: 0,
+                reward: 'Insígnia x2',
+                unlocked: false
+            },
+            {
+                id: 8,
+                title: 'Fase 9 – Batalha de Tipos',
+                type: 'typebattle',
+                question: 'Qual tipo tem vantagem contra Pokémon do tipo Água?',
+                dica: '💡 Pense em qual tipo de ataque é super efetivo contra Pokémon de Água.',
+                options: ['Fogo', 'Planta', 'Elétrico', 'Gelo'],
+                correct: 2,
+                reward: 'Insígnia x2',
+                unlocked: false
+            },
+            {
+                id: 9,
+                title: 'Fase 10 – Ordem Evolutiva',
+                type: 'order',
+                question: 'Organize na ordem correta de evolução (clique na ordem):',
+                dica: '💡 Clique nos Pokémon na sequência correta: do primeiro estágio até o mais evoluído.',
+                items: ['Charmander', 'Charmeleon', 'Charizard'],
+                reward: 'Pokémon Raro (Gengar)',
+                unlocked: false
+            }
+        ];
+
+        // ===== DOM =====
+        const faseMenu = document.getElementById('faseMenu');
+        const gameArea = document.getElementById('gameArea');
+        const startBtn = document.getElementById('startGameBtn');
+        const closeBtn = document.getElementById('closeGameBtn');
+        const guessInput = document.getElementById('guessInput');
+        const guessBtn = document.getElementById('guessBtn');
+        const feedback = document.getElementById('feedback');
+        const spriteImg = document.getElementById('gameSprite');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const missSpan = document.getElementById('missDisplay');
+        const progressSpan = document.getElementById('progressDisplay');
+        const totalItemsSpan = document.getElementById('totalItemsDisplay');
+        const timerSpan = document.getElementById('timerDisplay');
+        const timerFill = document.getElementById('timerFill');
+        const faseAtualSpan = document.getElementById('faseAtual');
+        const gameTitle = document.getElementById('gameTitle');
+        const faseTitle = document.getElementById('faseTitle');
+        const questionContainer = document.getElementById('questionContainer');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const rewardsContainer = document.getElementById('rewardsContainer');
+        const progressContainer = document.getElementById('progressContainer');
+        const btnNextFase = document.getElementById('btnNextFase');
+        const btnMusica = document.getElementById('btnMusica');
+        const dicaTexto = document.getElementById('dicaTexto');
+
+        // Admin
+        const adminArea = document.getElementById('adminArea');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+        const adminPassInput = document.getElementById('adminPassInput');
+        const adminStatus = document.getElementById('adminStatus');
+        const adminContent = document.getElementById('adminContent');
+        const adminUser = document.getElementById('adminUser');
+        const adminScore = document.getElementById('adminScore');
+        const adminMiss = document.getElementById('adminMiss');
+        const adminProgress = document.getElementById('adminProgress');
+        const adminRewards = document.getElementById('adminRewards');
+
+        // User
+        const userNameInput = document.getElementById('userNameInput');
+        const userLoginBtn = document.getElementById('userLoginBtn');
+        const userDisplay = document.getElementById('userDisplay');
+
+        // ===== ESTADO =====
+        let currentFaseIndex = 0;
+        let score = 0;
+        let misses = 0;
+        let isGameActive = false;
+        let userName = 'Visitante';
+        let faseState = {};
+        let rewards = [];
+        let isProcessing = false;
+        let faseCompleta = false;
+        let fasesDesbloqueadas = [true, false, false, false, false, false, false, false, false, false];
+        let timerInterval = null;
+        let timeLeft = 15;
+        const MAX_TIME = 15;
+        let chances = 2;
+
+        // URL da música do Pokémon
+        const MUSICA_URL = 'https://open.spotify.com/intl-pt/track/4XAUlls0mvxFCYcDA9nOiF?si=98489cd54080480b';
+
+        // ===== FUNÇÕES =====
+        function getPokemonId(name) {
+            const map = {
+                'pikachu': 25, 'charizard': 6, 'mewtwo': 150, 'eevee': 133,
+                'bulbasaur': 1, 'charmander': 4, 'squirtle': 7, 'gengar': 94,
+                'dragonite': 149, 'snorlax': 143, 'lapras': 131, 'mew': 151,
+                'vulpix': 37, 'growlithe': 58, 'cyndaquil': 155, 'torchic': 255,
+                'tepig': 498, 'raichu': 26, 'jolteon': 135, 'zapdos': 145,
+                'articuno': 144, 'kyogre': 382, 'wartortle': 8, 'metapod': 11,
+                'butterfree': 12, 'charmeleon': 5, 'dragonair': 148
+            };
+            return map[name.toLowerCase()] || 25;
+        }
+
+        function updateProgressBar(total, current, skipped = []) {
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'progress-dot';
+                if (skipped.includes(i)) dot.classList.add('skipped');
+                else if (i < current) dot.classList.add('done');
+                if (i === current && !skipped.includes(i)) dot.classList.add('active');
+                progressContainer.appendChild(dot);
+            }
+            progressSpan.textContent = current;
+            totalItemsSpan.textContent = total;
+        }
+
+        function renderMenu() {
+            faseMenu.innerHTML = '';
+            fases.forEach((fase, index) => {
+                const item = document.createElement('div');
+                const isUnlocked = fasesDesbloqueadas[index];
+                item.className = `fase-menu-item${!isUnlocked ? ' locked' : ''}`;
+                
+                let statusClass = 'locked';
+                let statusText = '🔒 Bloqueado';
+                if (faseState.completed && currentFaseIndex === index) {
+                    statusClass = 'completed';
+                    statusText = '✅ Completo';
+                } else if (isUnlocked && currentFaseIndex === index && isGameActive) {
+                    statusClass = 'current';
+                    statusText = '▶ Jogando';
+                } else if (isUnlocked) {
+                    statusClass = 'current';
+                    statusText = '📖 Disponível';
+                }
+                
+                item.innerHTML = `
+                    <div class="fase-num">#${index + 1}</div>
+                    <div class="fase-title">${fase.title}</div>
+                    <div class="fase-status ${statusClass}">${statusText}</div>
+                `;
+                
+                if (isUnlocked) {
+                    item.addEventListener('click', () => {
+                        if (!isGameActive) {
+                            startGame(index);
+                        } else {
+                            loadFase(index);
+                        }
+                    });
+                }
+                
+                faseMenu.appendChild(item);
+            });
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timeLeft = MAX_TIME;
+            timerSpan.textContent = timeLeft;
+            timerFill.style.width = '100%';
+            timerFill.className = 'timer-fill';
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerSpan.textContent = timeLeft;
+                const percent = (timeLeft / MAX_TIME) * 100;
+                timerFill.style.width = percent + '%';
+                
+                if (percent < 30) timerFill.className = 'timer-fill danger';
+                else if (percent < 60) timerFill.className = 'timer-fill warning';
+                else timerFill.className = 'timer-fill';
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    if (!faseCompleta && !isProcessing) {
+                        handleTimeout();
+                    }
+                }
+            }, 1000);
+        }
+
+        function handleTimeout() {
+            if (faseCompleta || isProcessing) return;
+            
+            isProcessing = true;
+            feedback.innerHTML = '⏰ Tempo esgotado! Pulando para a próxima...';
+            feedback.className = 'game-feedback timeout';
+            
+            misses++;
+            missSpan.textContent = misses;
+            
+            const total = faseState.totalItems;
+            faseState.step++;
+            if (!faseState.skipped) faseState.skipped = [];
+            faseState.skipped.push(faseState.step - 1);
+            updateProgressBar(total, faseState.step, faseState.skipped);
+            
+            setTimeout(() => {
+                isProcessing = false;
+                carregarItemAtual();
+            }, 800);
+        }
+
+        function loadFase(index) {
+            if (index >= fases.length) {
+                showResultados();
+                return;
+            }
+
+            const fase = fases[index];
+            if (!fasesDesbloqueadas[index]) {
+                feedback.innerHTML = '🔒 Esta fase está bloqueada! Complete a anterior.';
+                feedback.className = 'game-feedback wrong';
+                return;
+            }
+
+            if (timerInterval) clearInterval(timerInterval);
+
+            currentFaseIndex = index;
+            
+            faseState = { 
+                fase: fase,
+                index: index,
+                step: 0,
+                completed: false,
+                totalItems: fase.pokemon ? fase.pokemon.length : (fase.items ? fase.items.length : (fase.options ? 1 : 0)),
+                currentAnswer: null,
+                items: fase.pokemon || fase.items || fase.options || [],
+                skipped: [],
+                chances: 2
+            };
+            faseCompleta = false;
+            btnNextFase.classList.add('hidden');
+            btnMusica.classList.add('hidden');
+
+            gameTitle.innerHTML = `⚡ Fase ${index + 1}/10`;
+            faseAtualSpan.textContent = index + 1;
+            faseTitle.textContent = fase.title;
+            questionContainer.textContent = fase.question;
+            optionsContainer.innerHTML = '';
+            guessInput.value = '';
+            guessInput.style.display = 'inline-block';
+            guessBtn.style.display = 'inline-block';
+            guessInput.disabled = false;
+            guessBtn.disabled = false;
+            rewardsContainer.innerHTML = `<span class="reward-badge">🎁 Recompensa: ${fase.reward}</span>`;
+            dicaTexto.textContent = fase.dica || '💡 Digite sua resposta no campo acima.';
+
+            carregarItemAtual();
+            
+            feedback.innerHTML = `🔍 ${fase.title} - Boa sorte!`;
+            feedback.className = 'game-feedback';
+            updateAdminPanel();
+            renderMenu();
+        }
+
+        function carregarItemAtual() {
+            const fase = fases[currentFaseIndex];
+            const items = faseState.items;
+            
+            if (faseState.step >= items.length) {
+                faseState.completed = true;
+                faseCompleta = true;
+                feedback.innerHTML = `✅ Fase concluída! 🎁 Recompensa: ${fase.reward}`;
+                feedback.className = 'game-feedback correct';
+                rewards.push(fase.reward);
+                guessInput.style.display = 'none';
+                guessBtn.style.display = 'none';
+                if (timerInterval) clearInterval(timerInterval);
+                updateProgressBar(items.length, items.length);
+                updateAdminPanel();
+                renderMenu();
+                
+                if (currentFaseIndex < fases.length - 1) {
+                    btnNextFase.classList.remove('hidden');
+                    fasesDesbloqueadas[currentFaseIndex + 1] = true;
+                    renderMenu();
+                } else {
+                    showResultados();
+                }
+                return;
+            }
+
+            const item = items[faseState.step];
+            faseState.chances = 2;
+            guessInput.disabled = false;
+            guessBtn.disabled = false;
+            optionsContainer.innerHTML = '';
+            
+            if (fase.type === 'shadow') {
+                const pokeName = item;
+                spriteImg.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${getPokemonId(pokeName)}.png`;
+                questionContainer.textContent = `🔲 Qual Pokémon é esse? (${faseState.step+1}/${items.length})`;
+                faseState.currentAnswer = pokeName;
+                guessInput.placeholder = 'Digite o nome do Pokémon...';
+                guessInput.style.display = 'inline-block';
+                guessBtn.style.display = 'inline-block';
+            } else if (fase.type === 'typing') {
+                const pokeName = item.name;
+                spriteImg.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${getPokemonId(pokeName)}.png`;
+                questionContainer.textContent = `Qual o tipo de <strong>${pokeName}</strong>? (${faseState.step+1}/${items.length})`;
+                faseState.currentAnswer = item.type;
+                guessInput.placeholder = 'Digite o tipo...';
+                guessInput.style.display = 'inline-block';
+                guessBtn.style.display = 'inline-block';
+            } else if (fase.type === 'evolution') {
+                spriteImg.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${getPokemonId(item.from)}.png`;
+                questionContainer.textContent = `${item.from} → ? → ${item.to} (${faseState.step+1}/${items.length})`;
+                faseState.currentAnswer = item.mid;
+                guessInput.placeholder = 'Digite o Pokémon do meio...';
+                guessInput.style.display = 'inline-block';
+                guessBtn.style.display = 'inline-block';
+            } else if (fase.type === 'truefalse') {
+                questionContainer.textContent = `${item.statement} (${faseState.step+1}/${items.length})`;
+                guessInput.style.display = 'none';
+                guessBtn.style.display = 'none';
+                setupTrueFalse(item);
+                return;
+            } else if (fase.type === 'pokedex') {
+                spriteImg.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${getPokemonId(item.answer)}.png`;
+                questionContainer.textContent = `${item.desc} (${faseState.step+1}/${items.length})`;
+                faseState.currentAnswer = item.answer;
+                guessInput.placeholder = 'Digite o nome do Pokémon...';
+                guessInput.style.display = 'inline-block';
+                guessBtn.style.display = 'inline-block';
+            } else if (fase.type === 'intruder' || fase.type === 'quiz' || fase.type === 'typebattle') {
+                guessInput.style.display = 'none';
+                guessBtn.style.display = 'none';
+                setupOptions(fase);
+                return;
+            } else if (fase.type === 'attack') {
+                questionContainer.textContent = `${item.name} é um Pokémon ou um golpe? (${faseState.step+1}/${items.length})`;
+                guessInput.style.display = 'none';
+                guessBtn.style.display = 'none';
+                setupAttack(item);
+                return;
+            } else if (fase.type === 'order') {
+                guessInput.style.display = 'none';
+                guessBtn.style.display = 'none';
+                setupOrder(fase);
+                return;
+            }
+            
+            guessInput.value = '';
+            guessInput.focus();
+            updateProgressBar(items.length, faseState.step, faseState.skipped || []);
+            startTimer();
+        }
+
+        function setupTrueFalse(item) {
+            optionsContainer.innerHTML = '';
+            ['Verdadeiro', 'Falso'].forEach(label => {
+                const btn = document.createElement('button');
+                btn.textContent = label;
+                btn.addEventListener('click', () => {
+                    if (faseState.answered || isProcessing || faseCompleta) return;
+                    const isCorrect = (label === 'Verdadeiro') === item.answer;
+                    processarResposta(isCorrect);
+                });
+                optionsContainer.appendChild(btn);
+            });
+            startTimer();
+        }
+
+        function setupOptions(fase) {
+            const options = fase.options || [];
+            const correct = fase.correct;
+            optionsContainer.innerHTML = '';
+            
+            options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.addEventListener('click', () => {
+                    if (faseState.answered || isProcessing || faseCompleta) return;
+                    const isCorrect = (idx === correct);
+                    processarResposta(isCorrect);
+                });
+                optionsContainer.appendChild(btn);
+            });
+            startTimer();
+        }
+
+        function setupAttack(item) {
+            optionsContainer.innerHTML = '';
+            ['Pokémon', 'Golpe'].forEach(label => {
+                const btn = document.createElement('button');
+                btn.textContent = label;
+                btn.addEventListener('click', () => {
+                    if (faseState.answered || isProcessing || faseCompleta) return;
+                    const isCorrect = (label === 'Pokémon' && !item.isAttack) || (label === 'Golpe' && item.isAttack);
+                    processarResposta(isCorrect);
+                });
+                optionsContainer.appendChild(btn);
+            });
+            startTimer();
+        }
+
+        function setupOrder(fase) {
+            const items = fase.items || ['Charmander', 'Charmeleon', 'Charizard'];
+            const shuffled = shuffleArray([...items]);
+            optionsContainer.innerHTML = '';
+            let selected = [];
+            
+            shuffled.forEach((p, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = p;
+                btn.dataset.pokemon = p;
+                btn.addEventListener('click', () => {
+                    if (faseState.completed || isProcessing || faseCompleta) return;
+                    if (selected.includes(btn)) return;
+                    selected.push(btn);
+                    btn.classList.add('selected');
+                    if (selected.length === items.length) {
+                        isProcessing = true;
+                        if (timerInterval) clearInterval(timerInterval);
+                        const order = selected.map(b => b.dataset.pokemon);
+                        const correct = items.join(',');
+                        if (order.join(',') === correct) {
+                            feedback.innerHTML = '✅ Ordem correta!';
+                            feedback.className = 'game-feedback correct';
+                            faseState.completed = true;
+                            faseCompleta = true;
+                            faseState.step++;
+                            rewards.push(fase.reward);
+                            score++;
+                            scoreSpan.textContent = score;
+                            updateProgressBar(items.length, items.length);
+                            updateAdminPanel();
+                            renderMenu();
+                            
+                            if (currentFaseIndex < fases.length - 1) {
+                                btnNextFase.classList.remove('hidden');
+                                fasesDesbloqueadas[currentFaseIndex + 1] = true;
+                                renderMenu();
+                            } else {
+                                showResultados();
+                            }
+                        } else {
+                            feedback.innerHTML = '❌ Ordem incorreta! Tente novamente.';
+                            feedback.className = 'game-feedback wrong';
+                            misses++;
+                            missSpan.textContent = misses;
+                            selected.forEach(b => b.classList.remove('selected'));
+                            selected = [];
+                            isProcessing = false;
+                            startTimer();
+                        }
+                        updateAdminPanel();
+                    }
+                });
+                optionsContainer.appendChild(btn);
+            });
+            updateProgressBar(items.length, 0);
+            startTimer();
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function processarResposta(isCorrect) {
+            if (faseState.answered || isProcessing || faseCompleta) return;
+            
+            if (isCorrect) {
+                isProcessing = true;
+                if (timerInterval) clearInterval(timerInterval);
+                feedback.innerHTML = `✅ Correto!`;
+                feedback.className = 'game-feedback correct';
+                score++;
+                scoreSpan.textContent = score;
+                faseState.step++;
+                
+                const total = faseState.totalItems;
+                updateProgressBar(total, faseState.step, faseState.skipped || []);
+                
+                if (faseState.step >= total) {
+                    faseState.completed = true;
+                    faseCompleta = true;
+                    rewards.push(fases[currentFaseIndex].reward);
+                    feedback.innerHTML = `✅ Fase concluída! 🎁 Recompensa: ${fases[currentFaseIndex].reward}`;
+                    feedback.className = 'game-feedback correct';
+                    guessInput.style.display = 'none';
+                    guessBtn.style.display = 'none';
+                    updateAdminPanel();
+                    renderMenu();
+                    
+                    if (currentFaseIndex < fases.length - 1) {
+                        btnNextFase.classList.remove('hidden');
+                        fasesDesbloqueadas[currentFaseIndex + 1] = true;
+                        renderMenu();
+                    } else {
+                        showResultados();
+                    }
+                    isProcessing = false;
+                    return;
+                } else {
+                    setTimeout(() => {
+                        isProcessing = false;
+                        carregarItemAtual();
+                    }, 600);
+                    return;
+                }
+            } else {
+                faseState.chances--;
+                feedback.innerHTML = `❌ Errado! ${faseState.chances > 0 ? `Você tem mais ${faseState.chances} chance(s).` : 'Pulando para a próxima...'}`;
+                feedback.className = 'game-feedback wrong';
+                misses++;
+                missSpan.textContent = misses;
+                
+                if (faseState.chances <= 0) {
+                    isProcessing = true;
+                    if (timerInterval) clearInterval(timerInterval);
+                    const total = faseState.totalItems;
+                    faseState.step++;
+                    if (!faseState.skipped) faseState.skipped = [];
+                    faseState.skipped.push(faseState.step - 1);
+                    updateProgressBar(total, faseState.step, faseState.skipped);
+                    
+                    setTimeout(() => {
+                        isProcessing = false;
+                        carregarItemAtual();
+                    }, 800);
+                    return;
+                }
+                updateAdminPanel();
+            }
+        }
+
+        function handleGuess() {
+            if (!isGameActive) {
+                feedback.innerHTML = '⚠️ Ative o jogo!';
+                feedback.className = 'game-feedback wrong';
+                return;
+            }
+            if (faseCompleta) {
+                feedback.innerHTML = '✅ Você já completou esta fase!';
+                feedback.className = 'game-feedback correct';
+                return;
+            }
+            if (isProcessing) return;
+
+            const input = guessInput.value.trim();
+            if (input === '') {
+                feedback.innerHTML = '📝 Digite sua resposta!';
+                feedback.className = 'game-feedback wrong';
+                return;
+            }
+
+            const isCorrect = input.toLowerCase() === faseState.currentAnswer.toLowerCase();
+            processarResposta(isCorrect);
+            if (!isCorrect) guessInput.value = '';
+        }
+
+        function showResultados() {
+            gameTitle.innerHTML = '🏆 RESULTADOS FINAIS';
+            faseTitle.textContent = '🎉 PARABÉNS, TREINADOR!';
+            questionContainer.textContent = `Você completou todas as 10 fases!`;
+            spriteImg.src = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png';
+            guessInput.style.display = 'none';
+            guessBtn.style.display = 'none';
+            optionsContainer.innerHTML = '';
+            if (timerInterval) clearInterval(timerInterval);
+            rewardsContainer.innerHTML = '';
+            progressContainer.innerHTML = '';
+            btnNextFase.classList.add('hidden');
+            btnMusica.classList.remove('hidden');
+            
+            feedback.innerHTML = `
+                <div style="font-size:1.3rem; line-height:2;">
+                    ✅ <span style="color:#7dff7d;">Acertos: ${score}</span><br>
+                    ❌ <span style="color:#ff8a8a;">Erros: ${misses}</span><br>
+                    🎁 <span style="color:#ffde7a;">Recompensas: ${rewards.length > 0 ? rewards.join(', ') : 'Nenhuma'}</span><br><br>
+                    🏆 <span style="color:#ffd700;">Você é um Mestre Pokémon!</span>
+                </div>
+            `;
+            feedback.className = 'game-feedback correct';
+            updateAdminPanel();
+        }
+
+        function abrirMusica() {
+            window.open(MUSICA_URL, '_blank');
+        }
+
+        function startGame(index = 0) {
+            if (!userName || userName === 'Visitante') {
+                alert('👤 Por favor, digite seu nome de treinador!');
+                return;
+            }
+            gameArea.classList.remove('hidden');
+            isGameActive = true;
+            score = 0;
+            misses = 0;
+            rewards = [];
+            isProcessing = false;
+            scoreSpan.textContent = '0';
+            missSpan.textContent = '0';
+            if (timerInterval) clearInterval(timerInterval);
+            loadFase(index);
+            gameArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            updateAdminPanel();
+        }
+
+        function closeGame() {
+            gameArea.classList.add('hidden');
+            isGameActive = false;
+            if (timerInterval) clearInterval(timerInterval);
+            feedback.innerHTML = '✨ Jogo encerrado. Volte quando quiser!';
+            feedback.className = 'game-feedback';
+            renderMenu();
+        }
+
+        function nextFase() {
+            if (currentFaseIndex < fases.length - 1) {
+                fasesDesbloqueadas[currentFaseIndex + 1] = true;
+                loadFase(currentFaseIndex + 1);
+                btnNextFase.classList.add('hidden');
+                renderMenu();
+            } else {
+                showResultados();
+            }
+        }
+
+        // ===== ADMIN =====
+        function updateAdminPanel() {
+            if (!adminArea.classList.contains('hidden') && !adminContent.classList.contains('hidden')) {
+                adminUser.textContent = userName || 'Visitante';
+                adminScore.textContent = score;
+                adminMiss.textContent = misses;
+                const total = fases.length;
+                const completed = fases.filter((_, i) => fasesDesbloqueadas[i] && fases[i].completed).length;
+                adminProgress.textContent = `${Math.round((completed / total) * 100)}%`;
+                adminRewards.textContent = rewards.length > 0 ? rewards.join(', ') : 'Nenhuma ainda';
+            }
+        }
+
+        function adminLogin() {
+            const pass = adminPassInput.value.trim();
+            if (pass === '40028922') {
+                adminContent.classList.remove('hidden');
+                adminStatus.textContent = '✅ Conectado';
+                adminStatus.style.color = '#7dff7d';
+                updateAdminPanel();
+                adminPassInput.value = '';
+            } else {
+                adminStatus.textContent = '❌ Senha incorreta!';
+                adminStatus.style.color = '#ff8a8a';
+                adminContent.classList.add('hidden');
+            }
+        }
+
+        function adminLogout() {
+            adminContent.classList.add('hidden');
+            adminStatus.textContent = '🔒 Desconectado';
+            adminStatus.style.color = '#ffb347';
+            adminPassInput.value = '';
+        }
+
+        function setUser() {
+            const name = userNameInput.value.trim();
+            if (name === '') { alert('Digite um nome!'); return; }
+            userName = name;
+            userDisplay.textContent = `👋 ${userName}`;
+            userNameInput.value = '';
+            userNameInput.placeholder = 'Trocar nome...';
+            updateAdminPanel();
+        }
+
+        // ===== EVENTOS =====
+        startBtn.addEventListener('click', () => startGame(0));
+        closeBtn.addEventListener('click', closeGame);
+        guessBtn.addEventListener('click', handleGuess);
+        guessInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); handleGuess(); }
+        });
+        btnNextFase.addEventListener('click', nextFase);
+        btnMusica.addEventListener('click', abrirMusica);
+
+        adminLoginBtn.addEventListener('click', adminLogin);
+        adminLogoutBtn.addEventListener('click', adminLogout);
+        adminPassInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') adminLogin();
+        });
+
+        userLoginBtn.addEventListener('click', setUser);
+        userNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') setUser();
+        });
+
+        // Inicialização
+        adminContent.classList.add('hidden');
+        adminStatus.textContent = '🔒 Digite a senha';
+        userDisplay.textContent = '👋 Visitante';
+        adminArea.classList.remove('hidden');
+        renderMenu();
+
+        console.log('PokéFan - 10 Fases com Música carregado!');
+    })();
+</script>
+</body>
+</html>
